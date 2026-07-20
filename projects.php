@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Crescendo Green</title>
+    
+    <link href="https://fonts.cdnfonts.com/css/satoshi" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.style.opacity = "0";</script>
+
+
+    <style>
+        :root {
+            --primary: #0f2c22;
+            --accent: #4ade80;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Satoshi', system-ui, sans-serif;
+            color: #222;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            background: linear-gradient(rgba(15,44,34,0.65), rgba(15,44,34,0.75)),
+                        url('ASSETS/nurserypic.jpeg') center/cover;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6.5vw, 5.2rem);
+            line-height: 1.1;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ddd;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* STATS */
+        .stats {
+            padding: 80px 20px;
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(rgba(255,255,255,0.78), rgba(255,255,255,0.88)),
+                        url('ASSETS/nurserypic.jpeg') center/cover;
+            background-attachment: fixed;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.95);
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* PROJECTS */
+        .projects-section {
+            padding: 100px 20px;
+            background: linear-gradient(rgba(248,255,249,0.85), rgba(248,255,249,0.92)),
+                        url('ASSETS/nurserygood.jpeg') center/cover;
+        }
+
+        .project-container {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+    align-items: start;           /* Changed from center */
+            background: rgba(255,255,255,0.97);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .project-container:nth-child(even) {
+            background: rgba(248,255,249,0.97);
+        }
+
+       
+.project-image {
+    height: 100%;                    /* Take full height of the container */
+    min-height: 520px;               /* Minimum height for good proportions */
+    position: relative;
+}
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+    object-fit: contain;             /* ← This is the key change: no cropping */
+    background: #f8f9f8;             /* Clean background for any empty space */
+    padding: 20px;                   /* Optional: breathing room around image */
+    box-sizing: border-box;
+        }
+
+/* Hover effect - gentler now */
+        .project-container:hover img {
+    transform: scale(1.04);
+        }
+        /* Make sure both sides are same height */
+        .project-content {
+            padding: 45px;
+    display: flex;
+    flex-direction: column;
+        }
+
+        .project-content span {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.95rem;
+        }
+        
+        /* Optional: Make the text side stretch nicely */
+.project-features {
+    margin-top: auto;
+        }
+
+        .project-content h2 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            margin: 16px 0 22px;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .project-features li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .project-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(rgba(15,44,34,0.78), rgba(15,44,34,0.85)),
+                        url('ASSETS/nurserygood2.jpeg') center/cover;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 140px 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 42px;
+            background: var(--accent);
+            color: #0f2c22;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-3px);
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile */
+        /* Mobile Optimizations */
+        @media (max-width: 900px) {
+            .project-container {
+                grid-template-columns: 1fr;
+                margin-bottom: 60px;
+            }
+             .project-image {
+        min-height: 380px;           /* Good height on mobile */
+        height: auto;
+    }
+            .project-image img {
+        padding: 15px;
+        max-height: 420px;           /* Prevents overly tall images on mobile */
+    }
+            .project-content { padding: 35px; }
+            
+            /* Disable heavy parallax on mobile */
+            .parallax {
+                background-attachment: scroll;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero { height: 85vh; }
+            .stats { margin-top: -50px; }
+        }
+        @media (max-width: 900px) {
+            .nav-links { 
+                display: none; 
+                position: fixed; 
+                top: 80px; left: 0; right: 0; 
+                background: var(--primary); 
+                flex-direction: column; 
+                padding: 30px; 
+                gap: 20px; 
+                text-align: center;
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .logo img { height: 44px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="navbar-container"></div>
+
+
+    <!-- HERO -->
+    <section class="hero parallax">
+        <div class="hero-content">
+            <div class="hero-tag">OUR PROJECTS</div>
+            <h1>Restoring Landscapes.<br>Growing Opportunities.</h1>
+            <p>From large-scale nursery development to landscape restoration and climate-smart agriculture, our projects create lasting environmental and economic impact across Kenya.</p>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats parallax">
+        <div class="stats-grid">
+            <div class="stat-card reveal"><h3>7,500m²</h3><p>Nursery Shadehouse</p></div>
+            <div class="stat-card reveal"><h3>200 Ha</h3><p>Landscape Restoration</p></div>
+            <div class="stat-card reveal"><h3>60+</h3><p>Tree Species Propagated</p></div>
+            <div class="stat-card reveal"><h3>Millions</h3><p>Seedlings Capacity</p></div>
+        </div>
+    </section>
+
+     <section class="projects-section parallax">
+        
+        <!-- I kept them exactly as you had them -->
+        <div class="project-container reveal">
+            <div class="project-image">
+                <img src="ASSETS/nursery4.jpeg" alt="Mtwapa Nursery">
+            </div>
+            <div class="project-content">
+                <span>Mtwapa Nursery & Innovation Hub</span>
+                <h2>Large-Scale Propagation & Research Centre</h2>
+                <p>Located at Mtwapa Agricultural Training Centre, this flagship facility combines commercial seedling production, applied research, training, and technology development.</p>
+                <p>Designed with a 7,500m² shadehouse, the nursery will produce millions of high-quality seedlings annually for restoration, agroforestry, and commercial plantation projects.</p>
+               <p>Current production includes species such as cashew
+and moringa, while ongoing research is focused on improved planting material,
+advanced substrates, biochar applications, compost, biological soil amendments and
+climate-resilient production techniques.
+ The facility also serves as a platform for
+collaborative research with national and international partners, including
+investigations into dwarf cashew varieties, elite moringa selections and annatto
+production systems.</p>
+                <ul class="project-features">
+                    <li>7,500m² shadehouse facility</li>
+                    <li>Millions of seedlings annually</li>
+                    <li>Cashew and moringa production</li>
+                    <li>Biochar and substrate research</li>
+                    <li>Climate-smart propagation systems</li>
+                </ul>
+                <p>
+                    Beyond propagation, the Mtwapa site is envisioned as an <b>innovation hub</b> where
+sustainable seedling production, tree planting and -maintenance, crop processing
+technologies and drought resistant crops are tested and demonstrated before being
+scaled to farmers and landscape restoration projects. <br>
+ Collaboration with <b>KALRO</b>
+Mtwapa is expected to start this year. By combining scientific research with
+commercial operations, Crescendo Green aims to strengthen agricultural
+productivity, increase carbon sequestration and build resilient value chains that
+create lasting economic and environmental benefits.
+                </p>
+            </div>
+        </div>
+<!-- Koromi Landscape Restoration and Agroforestry Project -->
+<div class="project-container reveal">
+    <div class="project-content">
+        <span>Koromi Landscape Restoration and Agroforestry Project</span>
+        <h2>200 Hectares of Landscape Restoration</h2>
+        <p>The Koromi Project near Baricho serves as Crescendo Green's flagship demonstration site for integrated landscape restoration, commercial forestry, and regenerative agriculture.</p>
+        <p>Through partnerships with local and international organizations, the site demonstrates how productive landscapes can support both economic development and ecosystem recovery.</p>
+        
+        <p>Spanning 200 hectares in Kilifi County near Baricho, the Koromi Project is Crescendo Green’s premier demonstration site for climate-smart land management and landscape restoration in Kenya’s drylands. Developed in partnership with our sister company, Capital Africa Agribusiness Ventures, it showcases the successful integration of commercial forestry, regenerative agriculture, and ecosystem restoration within one landscape.</p>
+        
+        <p>The project collaborates with several key partners including JICA, KFS, KEFRI (under the SFS-CORECC project), Keystone Forestry Partners (Netherlands), Nature Kenya, and Ecosystem Restoration Communities (ERC).</p>
+        
+        <p>The site features extensive plantings of indigenous and climate-resilient tree species, with a strong focus on Melia volkensii trials involving improved varieties, varying planting densities, and different soil amendment approaches. It also includes agroforestry systems, rainwater harvesting, swales for soil restoration, and other water management techniques. Operating as a living laboratory, Koromi tests innovative solutions in dryland forestry, carbon sequestration, and biodiversity enhancement under low-rainfall conditions (600–700 mm per year).</p>
+        <ul class="project-features">
+            <li>200-hectare restoration landscape</li>
+            <li>Melia volkensii trials</li>
+            <li>Carbon sequestration initiatives</li>
+            <li>Water harvesting systems</li>
+            <li>Dryland forestry research</li>
+        </ul>
+        <p>Knowledge gained from Koromi serves as the foundation for larger-scale initiatives that combine commercial production, conservation, and community development. By integrating sustainable timber production, agroforestry, land restoration, and nature-based solutions, the project reflects Crescendo Green’s vision of creating productive landscapes that deliver economic returns while building ecosystem resilience and climate adaptation.</p>
+        
+        
+    </div>
+    <div class="project-image">
+        <img src="ASSETS/KoromiFarm.jpeg" alt="Koromi Project">
+    </div>
+</div>
+
+        <!-- Project 3 -->
+        <div class="project-container reveal">
+            <div class="project-image">
+                <img src="ASSETS/Nursery.jpeg" alt="Arabuko Farm">
+            </div>
+            <div class="project-content">
+                <span>Arabuko Farm</span>
+                <h2>Experimental Nursery & Demonstration Site</h2>
+                <p>Arabuko Farm (4 hectares), located in Kakuyuni near the Arabuko-Sokoke
+ecosystem in Kilifi County, was the original innovation hub of
+ Crescendo Green and remains an important demonstration site for sustainable propagation,
+  water-efficient farming systems, climate-smart agriculture and the cultivation of
+indigenous and commercial tree species (over 10 different fruit tree species) adapted
+to Kenya&#39;s coastal conditions.</p>
+                <p>
+                    Over the years, the nursery produced a wide range of forestry and agroforestry
+seedlings (&gt; 60 different tree species propagated), including drought-tolerant
+hardwoods and multipurpose species, while supporting demonstration plantings and
+practical research on nursery management and field establishment. The site also
+hosted pilot initiatives in integrated farming, water management and circular
+production systems, providing valuable experience that has informed the design of
+Crescendo Green&#39;s larger operations.
+                </p>
+                 <ul class="project-features">
+                    <li>Over 60 tree species propagated</li>
+                    <li>Indigenous tree production</li>
+                    <li>Grafted fruit tree seedlings</li>
+                    <li>Drip irrigation demonstrations</li>
+                    <li>Retail and B2B sales</li>
+                </ul>
+                <p>
+                    Although the company&#39;s primary nursery activities have since expanded to the
+Mtwapa Agricultural Training Centre and its flagship dryland forestry programme at
+Koromi, Arabuko Farm remains an important milestone in the organization&#39;s
+development. The lessons learned there continue to underpin Crescendo Green&#39;s
+commitment to combining scientific innovation with practical implementation,
+contributing to resilient landscapes, stronger value chains and nature-based
+solutions across Kenya. Arabuko Farm sells indigenous tree seedlings and grafted
+fruit tree seedlings and young plants (retail and B2B).
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta parallax">
+        <h2>Partner With Us</h2>
+        <p style="max-width:700px; margin:0 auto 40px; font-size:1.2rem;">
+            We collaborate with governments, NGOs, researchers, investors, and private sector partners to scale landscape restoration and climate-smart agricultural solutions.
+        </p>
+        <a href="contact.html" class="btn">Get In Touch</a>
+    </section>
+
+    <div id="footer"></div>
+
+    <script>
+// Load Navbar
+fetch('navbar.html')
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById('navbar-container').innerHTML = data;
+    
+    // Now that navbar is loaded, initialize everything that depends on it
+    const navbar = document.getElementById('navbar'); // Make sure navbar.html has id="navbar"
+    if (navbar) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    }
+
+    initializeMobileMenu(); // your function
+  })
+  .catch(error => console.error('Error loading navbar:', error));
+
+// Load Footer
+        fetch('footer.html')
+            .then(response => response.text())
+  .then(data => {
+    document.getElementById('footer').innerHTML = data;
+  })
+  .catch(error => console.error('Error loading footer:', error));
+
+        // Reveal Animation
+function handleReveal() {
+        const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(section => {
+                if (section.getBoundingClientRect().top < window.innerHeight - 100) {
+                    section.classList.add('active');
+                }
+            });
+}
+window.addEventListener('scroll', handleReveal);
+// Run once on load in case some are already visible
+window.addEventListener('load', handleReveal);
+
+        // Parallax (with mobile safety)
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const scroll = window.scrollY;
+      document.querySelectorAll('.parallax').forEach(section => {
+        const speed = 0.25;
+                        section.style.backgroundPositionY = `${scroll * speed}px`;
+                    });
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+    </script>
+  
+<script>document.documentElement.style.opacity = "1";</script>
+</body>
+</html>
